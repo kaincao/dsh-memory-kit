@@ -1,0 +1,5 @@
+# 写入时 DLP 守卫：在 write / edit 真正落盘之前拦下写入记忆的疑似凭据。
+# 与 .githooks/pre-commit（提交时）互补：那个防历史污染，这个防上下文注入。
+- insert:
+    - id: memory-dlp-guard
+      name: '@local/dsh-memory-guard'

@@ -1,0 +1,22 @@
+# 派生索引与数据库：可从 Markdown 重建，不进审计
+*.db
+*.db-wal
+*.db-shm
+
+# 运行时缓存
+.cache/
+
+# 备份产物
+backups/
+
+# 大产物与冷归档
+artifacts/
+archive/
+
+# 临时与操作系统噪声
+*.tmp
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

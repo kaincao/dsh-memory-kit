@@ -1,0 +1,23 @@
+# 换行策略：仓库内与检出后一律 LF。
+#
+# 为什么必须锁：
+#   git hook 是 sh 脚本，MinGit 的 sh 读到 CRLF 会直接报错（$'\r': command not found），
+#   于是每次提交都失败。而 Windows 上 clone 时 core.autocrlf=true 会把文本文件转成 CRLF。
+#   本机 autocrlf=false 只是本机设置，不能保护别的机器 —— 所以要写进仓库。
+
+# 默认不参与换行转换，避免 autocrlf 把二进制/未知类型搞坏
+* -text
+
+# 需要 diff / merge 的文本文件显式标记，且强制 LF
+*.md       text eol=lf
+*.ps1      text eol=lf
+*.cjs      text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+*.json     text eol=lf
+*.txt      text eol=lf
+*.gitignore text eol=lf
+*.gitattributes text eol=lf
+
+# 钩子脚本：CRLF 会让提交直接失败
+.githooks/* text eol=lf

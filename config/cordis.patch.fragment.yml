@@ -1,0 +1,64 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  DSH 长期记忆 · 路线 A（配置级，零代码）
+#
+#  粘贴位置：C:\Users\Administrator\.dsh\profiles\desktop\cordis.patch.yml 末尾
+#           （顶层 YAML 数组，直接追加即可，不要嵌套进已有的条目）
+#  依据版本：@deepseek-ai/dsh 0.2.2-rc.5 / desktop profile
+#  生效方式：profile 配置会热重载；稳妥起见改完重启 DSH，然后开一个新会话验证
+#
+#  这份片段只有 2 个条目：
+#    ① 打开会话历史的 SQLite FTS5 检索（base 里默认是关的）
+#    ② 给模型挂上 5 个只读的会话检索工具
+#
+#  记忆文件本身走 AGENTS.md（工作区根目录），由已挂载的
+#  dsh-agent-instructions 自动注入，不需要任何配置改动。
+# ═══════════════════════════════════════════════════════════════════════════
+
+
+# ① 打开会话历史的 FTS5 全文检索
+# ───────────────────────────────────────────────────────────────────────────
+# base bundle 里这一行是 `path: ':memory:'` + `openAt: never`，等于把检索关掉。
+# 覆盖后：持久库落在 $DSH_HOME，索引在第一次检索时才加载 node:sqlite
+#（避免启动时弹实验特性警告）。其他字段是包默认值，显式写出来方便以后调。
+- id: session-query-sqlite
+  name: '@deepseek-ai/dsh-session-query-sqlite'
+  config:
+    path: 'C:/Users/Administrator/.dsh/session-search.db'
+    openAt: 'first-search'
+    journalMode: 'wal'
+    defaultLimit: 20
+    maxLimit: 100
+    snippetChars: 240
+
+
+# ② 给模型挂上 5 个只读的会话检索工具
+# ───────────────────────────────────────────────────────────────────────────
+# session_search / session_event_search / session_trace /
+# session_event_trace / session_event_read
+#
+# 挂 Host 层就够：agent 会继承 Host 层注册的工具
+#（base 里的 tool-working-directory 就是这种挂法，本轮会话可见即是证据），
+# 因此【不需要】override preset-standard —— 那份 override 要逐字重述 30 多个
+# 插件行，DSH 升级后必然漂移，代价远大于收益。
+#
+# 跨会话访问权限：目标 session 的 cwd 必须与调用方完全相等，否则只能看自己。
+- insert:
+    - id: tool-session-query
+      name: '@deepseek-ai/dsh-tool-session-query'
+      config:
+        maxSearchResults: 100
+        searchTimeoutMs: 30000
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  验证清单（改完重启后逐条确认）
+# ═══════════════════════════════════════════════════════════════════════════
+#  1. 新会话首轮就应该看到 <system-reminder> 里包含本工作区 AGENTS.md 的内容
+#     —— 这证明记忆注入生效，无需任何工具调用。
+#  2. 让我调用一次 session_search，确认工具存在且能返回历史片段。
+#  3. 确认 C:\Users\Administrator\.dsh\session-search.db 已生成
+#     （首次检索后才会出现，不是启动时）。
+#  4. 打开 插件 页面确认 session-query-sqlite 与 tool-session-query 两行激活正常。
+#
+#  回滚：删掉本片段两段，重启即可。记忆文件与 git 审计不受影响。
+# ═══════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,13 @@
+{
+  "name": "@local/dsh-memory-guard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "description": "写入时 DLP：在 write/edit 落盘前拦下写入长期记忆的疑似凭据",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

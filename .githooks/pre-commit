@@ -1,0 +1,21 @@
+#!/bin/sh
+# DLP guard: scan staged content before commit, block suspected credentials.
+# Version-controlled: enabled by tools/install-dlp-hook.ps1 (core.hooksPath=.githooks).
+ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+if [ -z "$ROOT" ]; then
+  exit 0
+fi
+if [ ! -f "$ROOT/tools/dlp-hook.cjs" ]; then
+  exit 0
+fi
+NODE=""
+if [ -n "$MEMORY_NODE" ] && [ -f "$MEMORY_NODE" ]; then
+  NODE="$MEMORY_NODE"
+elif command -v node >/dev/null 2>&1; then
+  NODE=node
+fi
+if [ -z "$NODE" ]; then
+  echo "[dlp] node not found; set MEMORY_NODE or add node to PATH. Skipping credential check."
+  exit 0
+fi
+"$NODE" "$ROOT/tools/dlp-hook.cjs" "$ROOT"
