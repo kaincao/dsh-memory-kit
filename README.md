@@ -7,6 +7,8 @@
 > **作者**：飘的沙鸥 · **许可**：[MIT](LICENSE)（可自由使用、修改、分发，含商业用途）
 > **仓库**：https://github.com/kaincao/dsh-memory-kit
 
+> 竖版信息长图（1080×6164，适合微信 / 小红书分享）：[docs/dsh-memory-poster.png](docs/dsh-memory-poster.png)
+
 > English TL;DR at the end.
 
 ---
