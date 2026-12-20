@@ -5,6 +5,12 @@
   "type": "module",
   "main": "index.js",
   "description": "写入时 DLP：在 write/edit 落盘前拦下写入长期记忆的疑似凭据",
+  "author": "飘的沙鸥",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kaincao/dsh-memory-kit.git"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

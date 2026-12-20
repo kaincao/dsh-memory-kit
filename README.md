@@ -4,6 +4,9 @@
 
 目标是四个词：**可编辑、可回滚、可遗忘、可脱敏**。不引入向量库、不引入额外服务进程。
 
+> **作者**：飘的沙鸥 · **许可**：[MIT](LICENSE)（可自由使用、修改、分发，含商业用途）
+> **仓库**：https://github.com/kaincao/dsh-memory-kit
+
 > English TL;DR at the end.
 
 ---
@@ -240,9 +243,17 @@ Markdown 是真相源，"从文件里删掉"本身就是遗忘；"留审计痕�
 
 ---
 
-## License
+## 许可与作者
 
-未附 License 文件。要用请自行添加（MIT / Apache-2.0 均可）。
+**MIT License** —— 你可以自由使用、修改、分发，包括商业用途，只需保留版权声明。
+
+- **作者**：飘的沙鸥（GitHub：[@kaincao](https://github.com/kaincao)）
+- **仓库**：https://github.com/kaincao/dsh-memory-kit
+- **完整条款**：[LICENSE](LICENSE)
+
+```
+Copyright (c) 2026 飘的沙鸥 (kaincao)
+```
 
 ---
 
